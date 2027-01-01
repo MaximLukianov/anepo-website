@@ -1,0 +1,55 @@
+# Local archives and build output
+*.zip
+*.7z
+*.rar
+*.tar
+*.gz
+node_modules/
+dist/
+build/
+coverage/
+.cache/
+
+# Local browser checks
+/check[0-9]*.jpg
+/new[0-9]*.jpg
+/phone.jpg
+/screen.jpg
+screenshots/
+playwright-report/
+test-results/
+
+# OS, editors, temporary files
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+.codex/
+*.tmp
+*.bak
+*.swp
+*.log
+*~
+tmp/
+
+# Private configuration and credentials
+.env
+.env.*
+!.env.example
+.npmrc
+.netrc
+*.local
+*.pem
+*.key
+*.pfx
+*.p12
+*.jks
+id_rsa*
+id_ed25519*
+credentials*
+secrets*
+*.sqlite*
+*.db
+*.sql
+private/
