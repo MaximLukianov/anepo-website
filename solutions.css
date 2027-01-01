@@ -1,0 +1,140 @@
+#solutions{
+ position:relative;display:grid;grid-template-columns:40% minmax(0,1fr);gap:3%;
+ align-items:center;padding:clamp(24px,5vh,68px) 0;
+}
+#solutions .solution-anchor{position:absolute;top:0;left:0}
+#solutions .solution-menu{min-width:0}
+#solutions .solution-label{font-size:11px;font-weight:750;color:#b1b8ff;letter-spacing:.18em;text-transform:uppercase}
+#solution-title{font-size:clamp(44px,4.4vw,64px);line-height:1.04;letter-spacing:-.055em;font-weight:680;margin:13px 0}
+#solution-title span{display:block;color:var(--blue)}
+#solutions p{margin:0 0 22px;max-width:380px;color:#aab3c8;font-size:16px;line-height:1.45;text-wrap:balance}
+#solutions #tasks{position:relative;display:grid;gap:4px}
+#solutions #tasks button{
+ display:grid;grid-template-columns:22px 1fr 16px;gap:12px;align-items:center;
+ color:#d5d9e6;background:transparent;border:0;text-align:left;border-radius:11px;
+ font-size:clamp(15px,1.22vw,17px);font-weight:650;line-height:1.3;
+ padding:11px 12px;min-height:68px;transition:background .22s,color .22s
+}
+#solutions #tasks button:hover{background:#ffffff07;color:white}
+#solutions #tasks button:focus-visible{outline:2px solid rgb(var(--rgb));outline-offset:-2px}
+#solutions #tasks button>svg:first-child{width:22px;height:22px;color:#8792a9}
+#solutions #tasks button>svg:last-child{width:16px;height:16px;opacity:0;transform:rotate(45deg)}
+#solutions #tasks small{display:block;font-size:clamp(12.5px,1vw,14px);color:#98a3b9;font-weight:500;letter-spacing:-.014em;margin-top:4px}
+#solutions #tasks button[aria-pressed=true]{color:rgb(var(--rgb));background:linear-gradient(100deg,rgba(var(--rgb),.145),rgba(var(--rgb),.055));box-shadow:inset 0 0 0 1px rgba(var(--rgb),.14)}
+#solutions #tasks button[aria-pressed=true] svg{color:inherit;opacity:1}
+#solutions .compact-name,#solutions #preview:before{display:none}
+
+/* A shared grid cell reserves the largest natural height across all five diagrams. */
+#solutions #preview{display:grid;min-width:0}
+#solutions .solution-view{
+ --tone:rgb(var(--rgb));--edge:rgba(var(--rgb),.32);--wash:rgba(var(--rgb),.075);
+ grid-area:1/1;min-width:0;container-type:inline-size;display:flex;flex-direction:column;
+ padding:22px 24px;border-radius:22px;border:1px solid rgba(var(--rgb),.19);
+ background:radial-gradient(ellipse at 50% 12%,var(--wash),transparent 72%),#0e1017;
+ transition:opacity .24s,transform .24s
+}
+#solutions .solution-view[inert]{pointer-events:none;opacity:0;transform:translateY(5px)}
+#solutions .miniUI{flex:1;min-height:0;font-size:clamp(14px,2.7cqw,17px)}
+#solutions .channels,#solutions .workflow{max-width:none}
+#solutions .solution-view ul{
+ display:grid;gap:5px;margin:20px 0 15px;border-top:1px solid #ffffff15;padding:15px 0 0;
+ list-style:none;font-size:clamp(14px,2.55cqw,16px);color:#d4dbea;line-height:1.4
+}
+#solutions li{display:flex;align-items:baseline;gap:10px}
+#solutions li:before{content:'';flex:none;width:8px;height:4px;border:solid var(--tone);border-width:0 0 1.6px 1.6px;transform:translateY(-3px) rotate(-45deg)}
+#solutions .solution-view a{display:flex;width:fit-content;align-items:center;gap:8px;font-size:15px;font-weight:700;color:var(--tone)}
+#solutions .solution-view a:hover{color:white}
+#solutions .solution-view a svg{width:16px;height:16px}
+@container(min-width:481px){
+ #solutions .features{gap:16px}
+ #solutions .features .surface{min-height:96px;padding:14px;gap:14px}
+ #solutions .features .confirmed{top:12px;right:12px}
+ #solutions .shopWin{padding-bottom:26px}
+ #solutions .windowTop{padding:14px;margin-bottom:20px}
+ #solutions .products{gap:8px;margin:18px 14px 5px}
+ #solutions .products i:after{top:calc(100% + 7px);height:5px}
+ #solutions .channels .trace{height:36px}
+ #solutions .channels .topline{padding:15px 20px}
+ #solutions .channel{padding:15px;margin:12px;gap:14px}
+ #solutions .channel>svg{width:40px;height:40px;padding:8px}
+ #solutions .online{font-size:13px}
+ #solutions .accounting{padding:16px 22px;gap:16px}
+ #solutions .brandHub,#solutions .loyalty{padding:16px;gap:14px}
+ #solutions .channelPair .surface{padding:16px;gap:12px}
+ #solutions .marks{grid-template-rows:40px 40px;gap:9px}
+ #solutions .marks img:nth-child(2){max-width:115px}
+ #solutions .marks img:last-child{max-width:176px}
+ #solutions .own>div{padding:9px;gap:10px}
+ #solutions .operations>div{font-size:clamp(13px,2.32cqw,15px);padding:16px 9px;justify-content:center}
+ #solutions .engine{padding:20px 10px}
+ #solutions .engine strong{font-size:18px}
+ #solutions .benefits .surface{font-size:15px;padding:20px 4px}
+ #solutions .report{font-size:15px}
+ #solutions .finance b{font-size:17px}
+ #solutions .insights,#solutions .feeds>div,#solutions .mailStats .topline{font-size:13px}
+ #solutions .trend svg{height:55px}
+}
+@media(min-width:961px) and (max-width:1170px){
+ #solutions{grid-template-columns:42% minmax(0,1fr);gap:2%}
+ #solutions #tasks button{gap:7px;padding:9px 6px}
+ #solutions .solution-view{padding:16px}
+}
+@media(max-width:960px){
+ #solutions{grid-template-columns:minmax(0,1fr);gap:14px;padding:28px 0}
+ #solution-title{font-size:clamp(28px,6.9vw,44px);margin:8px 0}
+ #solution-title span{display:inline}
+ #solutions .solution-label{font-size:10px}
+ #solutions p{font-size:14px;margin:0 0 14px;max-width:none;text-wrap:pretty}
+ #solutions #tasks{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:5px;scrollbar-width:thin;scrollbar-color:#434967 transparent;padding-bottom:5px}
+ #solutions #tasks button{display:flex;flex:none;gap:6px;min-height:40px;padding:8px 11px;font-size:14px;white-space:nowrap}
+ #solutions #tasks button>svg:first-child{display:block;width:17px;height:17px}
+ #solutions #tasks small,#solutions #tasks button>svg:last-child,#solutions .long-name{display:none}
+ #solutions .compact-name{display:inline}
+
+ #solutions .miniUI{min-height:340px}
+}
+@media(max-width:600px){
+ #solutions .solution-view{padding:14px;border-radius:17px}
+ #solutions .miniUI{font-size:clamp(12px,4.35cqw,15px);min-height:300px}
+ #solutions .features .surface{min-height:103px}
+ #solutions .channel{padding-block:20px}
+ #solutions .channels .trace{height:42px}
+ #solutions .solution-view ul{gap:10px;margin-top:14px;font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){#solutions .solution-view,#solutions #tasks button{transition:none}}
+
+@container(max-width:480px){
+ #solutions .workflow .trace{height:40px}
+ #solutions .features .surface{flex-direction:column;justify-content:center;text-align:center;padding:10px 6px}
+ #solutions .features strong{padding:0}
+ #solutions .features .surface>svg{width:21px;height:21px}
+ #solutions .loyalty,#solutions .brandHub{padding-block:17px}
+ #solutions .channelPair .surface{gap:14px;padding-block:16px}
+ #solutions .channel{flex-wrap:wrap}
+ #solutions .channel .online{margin-left:auto}
+ #solutions .channels .topline,#solutions .accounting{padding-block:17px}
+ #solutions .statuses{display:grid;grid-template-columns:1fr 1fr;column-gap:15px}
+ #solutions .statuses>b{grid-column:span 2}
+ #solutions .operations>div{text-wrap:balance}
+}
+@media(min-width:961px) and (max-height:820px){
+ #solutions{padding-block:14px}
+ #solutions .solution-view{padding-block:15px}
+ #solutions .solution-view ul{margin:12px 0 9px;padding-top:10px;gap:4px;font-size:15px}
+}
+
+@container(max-width:480px){
+ #solutions .miniUI{align-items:stretch}
+ #solutions .channels,#solutions .workflow,#solutions .features{display:grid;align-content:space-evenly;min-height:94%;margin:auto}
+ #solutions .channels{grid-template-rows:auto 1fr auto;align-content:stretch;min-height:84%}
+ #solutions .channels:has(.brandHub){grid-template-rows:auto 1fr auto 1fr auto}
+ #solutions .channels .trace,#solutions .workflow .trace{height:100%;min-height:30px}
+ #solutions .trace ellipse{transform-box:fill-box;transform-origin:center;transform:scaleY(.35)}
+ #solutions .workflow{grid-template-rows:auto auto 1fr auto 1fr auto}
+ #solutions .features{gap:20px;min-height:85%}
+ #solutions .splitWire{height:60%}
+ #solutions .channel{padding-block:26px}
+ #solutions .accounting{padding-block:24px}
+ #solutions .channelPair .surface{gap:20px;padding-block:22px}
+ #solutions .brandHub,#solutions .loyalty{padding-block:22px}
+}

@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Anepo — ваш технологический партнёр</title>
 <meta name="description" content="Создаём и обновляем интернет-магазины, автоматизируем процессы и разрабатываем CRM. Бесплатный разбор задачи и индивидуальное демо.">
-<link rel="icon" href="a.svg"><link rel="stylesheet" href="style.css"><script defer src="app.js"></script><link rel="stylesheet" href="studio.css"><script defer src="studio.js"></script><link rel="stylesheet" href="store.css"><script defer src="store.js"></script><link rel="stylesheet" href="bento.css"><script defer src="bento.js"></script><link rel="stylesheet" href="intro.css"><script defer src="intro.js"></script></head>
+<link rel="icon" href="a.svg"><link rel="stylesheet" href="style.css"><script defer src="app.js"></script><link rel="stylesheet" href="studio.css"><script defer src="studio.js"></script><link rel="stylesheet" href="store.css"><script defer src="store.js"></script><link rel="stylesheet" href="bento.css"><script defer src="bento.js"></script><link rel="stylesheet" href="intro.css"><script defer src="intro.js"></script><link rel="stylesheet" href="solutions.css"><script defer src="solutions.js"></script></head>
 <body id="top">
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
@@ -21,7 +21,16 @@
 <button id="menu" aria-label="Меню" aria-expanded="false" aria-controls="links">☰</button>
 </div></header>
 <main class="wrap"><section id="overview" aria-labelledby="intro-title"></section>
-<section id="solutions"><div><h1>Что хотите <span>улучшить?</span></h1><p>Выберите задачу и попробуйте решение Anepo.</p><div id="tasks"></div></div><div id="preview"></div></section><section id="about" class="block">
+<section id="solutions" aria-labelledby="solution-title">
+  <div class="solution-menu">
+    <div class="solution-label">Ваш технологический партнёр</div>
+    <h2 id="solution-title">Что хотите <span>улучшить?</span></h2>
+    <p>Выберите направление и познакомьтесь с решениями Anepo.</p>
+    <div id="tasks" role="group" aria-label="Направления"></div>
+  </div>
+  <div id="preview"></div>
+</section>
+<section id="about" class="block">
 <div><small>Как мы работаем</small><h2>Сначала покажем.<br>Потом решите.</h2>
 <p>На созвоне разберём ваш рабочий процесс и предложим варианты улучшений. Вместе выберем задачу, для которой команда Anepo подготовит демо.</p>
 <button class="primary" data-contact>Познакомиться ↗</button></div>

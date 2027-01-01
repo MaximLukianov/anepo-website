@@ -82,11 +82,8 @@ function crmView(n){
 const views=[storeView,retailView,brandView,flowView,crmView]
 const device=(i,n)=>'<div class="sim '+ids[i]+'" data-lab="'+i+'"><div class="simbar"><span>Демо　/　'+data[i][1]+'</span><span>0'+(n+1)+'　/　03</span></div><div class="scene">'+views[i](n)+'</div></div>'
 function preview(){
- document.getElementById('preview').dataset.caption=stories[current][1]
- $('#tasks').innerHTML=stories.map(([title,desc],i)=>`<button data-task="${i}" aria-pressed="${current===i}">${symbol(i)}<span><span class="fulltask">${title}</span><span class="shorttask">${["Улучшить сайт","Выйти в онлайн","Свой бренд","Автоматизация","CRM и аналитика"][i]}</span><small>${desc}</small></span>${icon('arrow')}</button>`).join('')
- $('#preview').innerHTML=device(current,heroStage)+'<a href="#'+ids[current]+'">Как это работает по шагам ↓</a>'
+ $('#solutions').dispatchEvent(new CustomEvent('directionchange',{detail:current}))
 }
-let heroStage=1
 function detail(i){
  if(i===0)return
  const n=steps[i],s=stories[i]
@@ -94,19 +91,14 @@ function detail(i){
 }
 $('#services').innerHTML=ids.map(id=>'<section class="block story" id="'+id+'"></section>').join('')
 ids.forEach((_,i)=>detail(i))
-preview()
 document.addEventListener('click',e=>{
  const b=e.target.closest('button,a')
  if(!b)return
  const d=b.dataset
  if(b.closest('#preview')&&b.matches('a'))selected=current
  if('task'in d){
-  ordered=booked=repeat=false
   selected=current=+d.task
-  heroStage=current===0?1:0
   preview()
-  $('#tasks button[aria-pressed=true]').focus({preventScroll:true})
-  if(matchMedia('(max-width:760px)').matches)$('#preview').scrollIntoView({block:'nearest'})
   return
  }
  if('step'in d){
@@ -117,8 +109,8 @@ document.addEventListener('click',e=>{
   return
  }
  if(!d.op)return
- const hero=!!b.closest('#preview'),i=+b.closest('.sim').dataset.lab
- let n=hero?heroStage:steps[i]
+ const i=+b.closest('.sim').dataset.lab
+ let n=steps[i]
  const [key,val]=d.op.split(':'),v=+val
  switch(key){
   case 'size':size=v+39;ordered=false;break
@@ -137,7 +129,7 @@ document.addEventListener('click',e=>{
    n=2;detail(4);break
   case 'inspect':
    focusDeal=serial;steps[4]=2;filter=0;detail(4)
-   if(hero){selected=current=4;heroStage=2;preview()}else location.hash='analytics'
+   location.hash='analytics'
    return
   case 'period':period=v;break
   case 'filter':filter=v;break
@@ -147,11 +139,9 @@ document.addEventListener('click',e=>{
   case 'back':n--;filter=0;break
   case 'next':n++;break
  }
- if(hero)heroStage=n
- else steps[i]=n
+ steps[i]=n
  detail(i)
- if(hero||current===i||i===3&&current===4)preview()
- const scope=hero?$('#preview'):$('#'+ids[i])
+ const scope=$('#'+ids[i])
  const next=scope.querySelector('[data-op="'+d.op+'"]')||scope.querySelector('.do,.textlink')
  next?.focus({preventScroll:true})
 })
