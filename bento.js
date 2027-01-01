@@ -1,6 +1,6 @@
 // Anepo demo dashboard, inspired by @themeocean's Interactive Tech Stack Bento Grid.
 ;(()=>{
-const overview=$('#overview')
+const overview=$('[data-demo-dashboard]')
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 const money=n=>n.toLocaleString('ru-RU')+' ₽'
 const target=['Улучшить магазин','Выйти в онлайн','Создать свой бренд','Автоматизировать','Настроить CRM']
@@ -11,6 +11,16 @@ const history=[18,21,19,32,28,39,43,32,28,37,33,48,53,47,51,63,59,46,57,62,70,65
 const counts=[4,6,3,7,5,9,10,7,6,12,9,14,10,9,7,10,15,12,10,13,16,12,14,11]
 let orderCount=193,completed=177,packed=152,shipped=136,active=false
 const log=[['→','Заказ № 40193','new'],['✓','Оплата получена','ok'],['✓','Остатки обновлены','ok'],['↳','СДЭК · создана накладная','info'],['✓','Сделка в CRM','ok']]
+// Keep the full dashboard available for a future section.
+if(!overview){
+ revenues[0]=history.reduce((a,b)=>a+b,0)
+ revenues[1]=history.slice(-7).reduce((a,b)=>a+b,0)
+ detail(4)
+ document.addEventListener('shop-payment',({detail:amount})=>{
+  revenues[0]+=amount
+  revenues[1]+=amount
+ })
+}else{
 overview.innerHTML=`
  <div class="heading"><div><div class="eyebrow">ANEPO　/　ТЕХНОЛОГИИ ДЛЯ БИЗНЕСА</div>
  <h1>От витрины до аналитики</h1>
@@ -132,6 +142,7 @@ overview.addEventListener('click',e=>{
  if(a.dataset.channel)selected=Number(a.dataset.channel)
  if(a.dataset.openOrder){focusDeal=Number(a.dataset.openOrder);steps[4]=2;detail(4)}
 })
+}
 const cards='.glow,.sim,.board,#examples button,.steps article'
 document.addEventListener('pointermove',e=>{
  const card=e.target.closest(cards)

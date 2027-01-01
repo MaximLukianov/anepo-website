@@ -1,0 +1,84 @@
+#overview{
+ --space:clamp(16px,2.4vh,30px);
+ padding:var(--space) 0 52px;
+ min-height:calc(100svh - 81px)
+}
+#overview .introHead{text-align:center}
+.introHead>div{text-transform:uppercase;letter-spacing:.21em;font-size:11px;color:#b1b8ff;font-weight:750}
+#intro-title{font-size:clamp(39px,5.3vh,62px);letter-spacing:-.05em;line-height:1.04;font-weight:680;margin:10px 0 12px}
+#overview p{font-size:clamp(16px,1.8vh,19px);margin:0;color:#abb4ca}
+#overview #directions{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:var(--space)}
+#overview .serviceCard{
+ --accent:156,164,255;
+ --tint:rgb(var(--accent));
+ grid-column:span 2;display:flex;flex-direction:column;align-items:flex-start;
+ padding:0 clamp(16px,1.45vw,23px) clamp(13px,1.8vh,22px);
+ background:radial-gradient(ellipse at 50% 0%,rgba(var(--accent),.105),transparent 62%),#0c0e17;
+ border-radius:20px;transition:border-color .35s,box-shadow .35s
+}
+#overview .serviceCard:nth-child(2){--accent:96,220,239}
+#overview .serviceCard:nth-child(3){--accent:221,156,255}
+#overview .serviceCard:nth-child(4){--accent:87,225,181}
+#overview .serviceCard:nth-child(5){--accent:249,194,111}
+#overview .serviceCard:nth-child(n+4){grid-column:span 3}
+#overview .serviceCard:is(:hover,:focus-visible){border-color:rgba(var(--accent),.43);box-shadow:0 10px 42px #0002}
+#overview .serviceCard h2{font-size:clamp(17px,1.37vw,19px);line-height:1.2;letter-spacing:-.035em;margin:0 0 9px;font-weight:700}
+.serviceCard ul{list-style:none;padding:0;margin:0 0 12px;line-height:1.6;font-size:clamp(14px,1.04vw,15px);color:#c1c8d9}
+.serviceCard li{position:relative;padding-left:13px}
+.serviceCard li:before{content:'';position:absolute;top:.72em;left:0;width:4px;height:4px;background:var(--tint);border-radius:100%}
+.serviceCard>span{display:flex;align-items:center;margin-top:auto;gap:8px;font-size:14px;color:var(--tint);font-weight:700}
+.serviceCard>span svg{height:15px;width:15px;transition:transform .35s}
+.serviceCard:hover>span svg{transform:translate(2px,-2px)}
+.miniUI{position:relative;display:grid;place-items:center;width:100%;height:clamp(104px,13.5vh,156px);margin:4px 0 9px;color:var(--tint)}
+.miniUI:before{content:'';position:absolute;inset:0 -4%;background:linear-gradient(#ffffff0b 1px,transparent 1px),linear-gradient(90deg,#ffffff0b 1px,transparent 1px);background-size:22px 22px;mask-image:radial-gradient(ellipse,black,transparent 75%)}
+.miniUI svg{width:100%;height:100%;position:absolute;stroke:none;filter:drop-shadow(0 6px 6px #0003);overflow:visible}
+.miniUI text{letter-spacing:-.015em}
+.miniUI .waiting,.miniUI .pulse,.miniUI .beforeSync{opacity:0}
+@media(min-width:1100px) and (max-height:850px){
+ #overview{--space:14px;padding-bottom:24px}
+ #intro-title{font-size:40px;margin:6px 0}
+ #overview .miniUI{height:clamp(99px,calc(44vh - 238px),122px);margin:2px 0 6px}
+ #overview .serviceCard{padding-bottom:12px}
+ #overview .serviceCard h2{margin-bottom:6px;font-size:18px}
+ #overview .serviceCard ul{font-size:14px;line-height:1.46;margin-bottom:8px}
+}
+@media(max-width:1099px){
+ #overview #directions{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #overview .serviceCard:nth-child(n){grid-column:span 1}
+ #overview .serviceCard:last-child{grid-column:span 2}
+ #overview .miniUI{height:132px}
+}
+@media(max-width:740px){
+ #overview{padding:32px 0 45px}
+ #intro-title{font-size:clamp(27px,6.45vw,39px);line-height:1.09;margin:12px auto}
+ .introHead>div{font-size:10px;letter-spacing:.16em}
+ #overview p{font-size:15px;max-width:390px;margin:auto}
+ #overview #directions{display:flex;flex-direction:column;gap:16px;margin-top:25px}
+ #overview .serviceCard{padding:4px 17px 18px}
+ #overview .serviceCard h2{font-size:19px}
+ #overview .miniUI{height:clamp(108px,32vw,150px)}
+ #overview .serviceCard:nth-child(n+4) .miniUI{height:clamp(85px,24vw,136px)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .playing .legacy{animation:legacy 3.2s ease}
+ .playing .checkout,.playing .clientNote,.playing .orderNote{animation:appear 3.2s ease}
+ .playing .transfer{animation:shift 3.2s ease}
+ .playing .signal{animation:forward 1s ease-in-out}
+ .playing .backSignal{animation:reverseSync 1s 1s ease-in-out}
+ .playing .afterSync,.playing .won{animation:result 3.2s both}
+ .playing .beforeSync,.playing .waiting{animation:pending 3.2s both}
+ .playing .dealMove{animation:moveDeal 3.2s both}
+ .playing .task{animation:confirm .65s var(--lag,0s) backwards}
+ .playing .pulse{animation:sendDot .47s var(--lag,0s) both}
+ .t1,.p0{--lag:.45s}.t2,.p1{--lag:.9s}.t3,.p2{--lag:1.35s}.t4,.p3{--lag:1.8s}
+}
+@keyframes legacy{25%,65%{opacity:.78}}
+@keyframes appear{0%,12%{opacity:.86;transform:translate(-6px,4px)}45%{opacity:1;transform:translate(0)}}
+@keyframes shift{30%{transform:translateX(5px)}}
+@keyframes forward{to{transform:translateX(35px)}}
+@keyframes reverseSync{to{transform:translateX(-35px)}}
+@keyframes pending{0%,54%{opacity:1}59%,100%{opacity:0}}
+@keyframes result{0%,54%{opacity:0}59%,100%{opacity:1}}
+@keyframes moveDeal{0%,18%{transform:translate(-164px,36px)}55%,100%{transform:translate(0)}}
+@keyframes confirm{from{opacity:.28;transform:translateY(3px)}to{opacity:1}}
+@keyframes sendDot{0%{opacity:0}30%,70%{opacity:1}100%{opacity:0;transform:translateX(26px)}}
