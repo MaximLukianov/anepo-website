@@ -5,7 +5,7 @@
   'Оптимизация продаж и расходов на содержание.',
   'Дополнительный канал продаж для вашего магазина.',
   'Собственная клиентская база и повторные продажи.',
-  'Сокращение расходов и нагрузки на команду.',
+  'Сократите расходы и освободите время сотрудников от рутинных задач.',
   'Финансы, клиенты и продажи в единой системе.'
  ]
  const anchors=ids.map(id=>'solutions-'+id)
@@ -17,7 +17,7 @@
   section.append(marker)
   const target=card.hash
   card.href='#'+marker.id
-  const name=card.querySelector('h2').textContent.replace('аналитика бизнеса','аналитика')
+  const name=ids[i]==='automation'?'Автоматизация процессов':card.querySelector('h2').textContent.replace('аналитика бизнеса','аналитика')
   const button=document.createElement('button')
   button.dataset.task=i
   button.id='direction-'+i
@@ -32,6 +32,17 @@
   view.setAttribute('role','region')
   view.setAttribute('aria-labelledby',button.id)
   view.append(card.querySelector('.miniUI').cloneNode(true),card.querySelector('ul').cloneNode(true))
+  if(ids[i]==='automation'){
+   view.querySelector('.ops-map').insertAdjacentHTML('afterbegin',
+    '<div class="ops-heading"><div><strong>Автоматизация бизнеса</strong><small>Единая система управления процессами</small></div><span>Контроль 24/7</span></div>')
+   view.querySelector('ul').innerHTML=[
+    'Анализ и оптимизация действующих бизнес-процессов.',
+    'Снижение расходов на выполнение рутинных операций.',
+    'Автоматический контроль выполнения задач.',
+    'Интеграция с существующими системами бизнеса.',
+    'Индивидуальная разработка ИИ-агентов.'
+   ].map(point=>'<li>'+point+'</li>').join('')
+  }
   view.insertAdjacentHTML('beforeend','<a href="'+target+'">Подробнее '+icon('arrow')+'</a>')
   panel.append(view)
   button.style.setProperty('--rgb',getComputedStyle(card).getPropertyValue('--rgb'))
